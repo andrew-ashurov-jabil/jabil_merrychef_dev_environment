@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "menu-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "menu-manager", "--filter", "@menu-connect/web", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "menu-web-preview",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "menu-manager", "--filter", "@menu-connect/web", "preview", "--port", "4173", "--strictPort"],
+      "port": 4173
+    }
+  ]
+}

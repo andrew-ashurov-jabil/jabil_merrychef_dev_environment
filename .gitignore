@@ -1,0 +1,7 @@
+.DS_Store
+.vite
+*.mccb
+*.mccf
+*.cbr
+*.fig
+.env

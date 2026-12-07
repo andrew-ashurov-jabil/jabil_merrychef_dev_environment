@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm verify)",
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm lint)",
+      "Bash(pnpm format:check)",
+      "Bash(pnpm test)",
+      "Bash(pnpm build)",
+      "Bash(pnpm smoke:desktop)",
+      "Bash(pnpm --filter @menu-connect/* test)",
+      "Bash(pnpm --filter @menu-connect/* typecheck)"
+    ],
+    "deny": [
+      "Edit(/meta/steam-progress/**)",
+      "Write(/meta/steam-progress/**)"
+    ]
+  }
+}

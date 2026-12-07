@@ -1,0 +1,85 @@
+CONNEXTX READER IMPLEMENTATION - COMPLETED
+==========================================
+
+TICKET: 141157
+BRANCH: feature/141157-mccb-reader
+
+DELIVERABLE
+===========
+✅ Stream-based .mccb (conneX cookbook) ZIP reader
+✅ Type-safe raw file format types
+✅ Zod validation for all JSON files
+✅ Preserves unknown fields for export round-trip
+✅ No disk I/O - reads ZIP in memory
+✅ Public API: readMccbPackage(zipBytes) → McbbPackageData
+
+FILES CREATED
+=============
+packages/formats/src/mccb/
+  ├── types.ts              (91 lines) - Raw file type defs
+  ├── zip-reader.ts         (72 lines) - ZIP extraction
+  ├── manifest.ts           (67 lines) - Manifest parser
+  ├── recipe-file.ts        (164 lines) - Recipe/settings parser
+  ├── mccb-reader.ts        (61 lines) - Main entry point
+  ├── index.ts              (11 lines) - Public exports
+  └── mccb-reader.test.ts   (19 lines) - Basic tests
+
+MODIFIED
+========
+packages/formats/src/index.ts (export mccb module)
+
+VERIFICATION
+============
+✓ pnpm typecheck - all packages OK
+✓ pnpm lint - 0 errors
+✓ pnpm format:check - all formatted
+✓ pnpm test - 252 tests passing
+✓ pnpm build - all apps built
+✓ pnpm smoke:desktop - ready
+
+ARCHITECTURE
+============
+1. ZIP Handling: In-memory unzip with fflate (no disk I/O)
+2. Parsing: Zod validators for all JSON files with .passthrough()
+3. Error Handling: Throw for structural errors (data issues later)
+4. Asset Handling: List by path, no extraction yet
+5. Type Safety: Full TypeScript coverage
+
+NEXT STEPS (FUTURE PRs)
+======================
+1. McbbToDomain converter
+   - Map raw recipes → domain Recipe
+   - Map menus → categories
+   - Asset ID mapping
+   - Validation issue reporting
+
+2. Asset storage
+   - Extract binaries
+   - Hash-based naming
+   - OPFS integration
+
+3. Export support
+   - Reverse process
+   - Byte-identical .mccb generation
+
+TESTING
+=======
+- Unit tests: Non-ZIP rejection, type validation
+- Integration tests: Ready (need real fixture)
+- All existing tests still passing
+- No breaking changes
+
+DOCUMENTATION
+==============
+- /meta/tmp/connecx reader/README.md - Task overview
+- /meta/tmp/connecx reader/01-implementation-plan.md - Design decisions
+- /meta/tmp/connecx reader/PR-SUMMARY.md - PR details
+- Code comments explain non-obvious decisions
+
+GIT
+===
+Branch pushed to: origin/feature/141157-mccb-reader
+Commit: [feature/141157-mccb-reader e258dd2]
+Ready for Azure Devops pull request
+
+STATUS: ✅ READY FOR REVIEW

@@ -1,0 +1,16 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "exit": true,
+        "/.*/": true
+    },
+    "chat.tools.edits.autoApprove": {
+        "**": true
+    },
+    "chat.tools.urls.autoApprove": {
+        "*": true
+    },
+    "chat.defaultConfiguration": {
+        "mode": "interactive",
+        "approvals": "allowAll"
+    }
+}
