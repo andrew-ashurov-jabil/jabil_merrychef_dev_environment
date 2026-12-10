@@ -109,6 +109,10 @@ Global "Code changes" rules apply (small reviewable diff, reuse first, one modul
 ## Commands
 
 - From `menu-manager/`: `pnpm verify | typecheck | lint | format:check | test | build | smoke:desktop`; one package: `pnpm --filter @menu-connect/<pkg> test|typecheck`.
+- Run AI validation commands in the running `menu-manager_devcontainer-dev-1` container, with
+  working directory `/workspaces/menu-manager`: `docker exec -w /workspaces/menu-manager menu-manager_devcontainer-dev-1 <command>`.
+- Run `pnpm` installs, tests, verification, builds, dev servers and manual UI checks in that
+  container. Use host commands only to inspect or control the container.
 - Dev servers from the workspace root: `pnpm --dir menu-manager --filter @menu-connect/web dev` (port 5173); `pnpm --dir menu-manager --filter @menu-connect/web preview --port 4173 --strictPort` (port 4173).
 
 ## Rules

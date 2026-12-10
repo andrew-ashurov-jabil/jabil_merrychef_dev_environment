@@ -12,5 +12,8 @@
     "chat.defaultConfiguration": {
         "mode": "interactive",
         "approvals": "allowAll"
+    },
+    "search.exclude": {
+        "docker_mounts": true
     }
 }

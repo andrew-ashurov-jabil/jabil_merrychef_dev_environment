@@ -5,3 +5,5 @@
 *.cbr
 *.fig
 .env
+node_modules
+docker_mounts
