@@ -39,10 +39,10 @@ Use for `start-next` with no ticket, or `start-next <ticket>` to force one ticke
 
 ## Manual QA
 
-1. Derive manual steps from the ticket and implemented behavior. Cover every requirement and acceptance criterion; include expected result, refused cases, persistence/reload, and the real browser flow.
+1. Derive QA steps from the ticket and implemented behavior. Cover every requirement and acceptance criterion; include the expected result, refused cases, persistence/reload, and the real browser flow.
 2. Test the changes in Chrome on the web app by default. Use headless automation when appropriate.
 3. Test desktop UI only when the change touches desktop-only APIs or desktop behavior. Do not run desktop UI checks for shared web/renderer-only work.
-4. Add the manual steps and results as an HTML table to the ticket with `az boards work-item update --discussion`.
+4. Add an HTML table of manual QA steps and expected results to the ticket with `az boards work-item update --discussion`. Do not include test results, implementation notes, automated checks, PR links, branch names, local paths, environment details, or development/debugging notes.
 5. Update the draft PR description with the implementation, testing, and any `### Missing` work.
 6. Amend and push the focused PR commit with force-with-lease. Do not skip hooks.
 7. Update `meta/tmp/<ticket>-<slug>/README.md`.
