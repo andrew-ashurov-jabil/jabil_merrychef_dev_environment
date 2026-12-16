@@ -119,6 +119,10 @@ Global "Code changes" rules apply (small reviewable diff, reuse first, one modul
 - steam-progress stack differs (MUI, React Router, TanStack Query, NestJS, Prisma). Copy patterns, not libraries. New dependency in menu-manager needs lead OK or an ADR.
 - Run `pnpm verify` in `menu-manager/` before calling work done. Add `pnpm smoke:desktop` when `apps/desktop` changed.
 - Branch per change off the default branch, or off the unmerged branch it depends on. Commit only when asked.
+- New draft PRs always target `master`, even when the source branch was created from an unmerged branch.
+- When a dependency PR merges, fetch, rebase the pending branch onto updated `master`, resolve conflicts against the merged result, run `pnpm verify`, and `push --force-with-lease`.
+- Azure operations use CLI only. Never use Azure UI. If `az` cannot perform an operation, stop and give the user the exact manual action.
+- Delete merged branch refs only after pending PRs have been rebased and no active PR targets them.
 - Dev container is personal. Never mention `.devcontainer` or the dev container in commits, PRs, tickets, or menu-manager code and docs.
 - Real cookbook files (from customer or QA) never go into menu-manager. Tests on them stay in `meta/tmp/<ticket>/`, unless the ticket asks for one in the repo.
 - Repo test on real files: name the files by file name (as in `docs/sources.md`), take their folder from an environment variable, skip without it. Keep it generic and OS independent: no absolute, user or `meta/` paths, no OS-specific commands. Commits and PRs may say which files it passed on. Docs hold design facts and concepts only.

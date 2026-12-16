@@ -1,0 +1,34 @@
+---
+name: post-merge
+description: After a menu-manager PR merges, clean merged local branches, rebase the active draft PR, retest from its ticket checklist in Chrome, and update the PR and task notes.
+---
+
+# Post-merge cleanup
+
+Use for `post-merge` requests, with an optional merged PR and current draft PR:
+
+`post-merge 53060 -> 53094`
+
+## Steps
+
+1. Read `CLAUDE.md`, `menu-manager/CLAUDE.md`, `meta/docs/pull-requests.md` and the current task README.
+2. Fetch all remotes with pruning.
+3. Use Azure CLI (`az repos pr list`) to inspect completed and active PRs when not given. Consider every active personal draft PR and every completed personal PR whose source branch is still local or whose target merged after the local `master` base.
+4. Fast-forward local `master` to `origin/master`.
+5. Delete only local branches whose PR is completed, whose remote branch is gone, and whose commits are merged. Inspect all completed personal PRs, not only the most recent. Never delete a branch with an active PR or unpushed work.
+6. Process every active personal draft PR. For independent drafts, run one background agent per draft in a separate Git worktree to rebase, resolve, verify, retest and update the matching Azure records. Keep the main worktree available. Do not run multiple agents against the same PR or worktree.
+7. Rebase each draft branch onto updated `master`. If it had an intermediate target, retarget the PR to `master` after that target merges.
+8. Resolve overlaps by preserving both branches' intended behavior. Run `pnpm verify` in the menu-manager container.
+9. Read each draft ticket's manual QA comment. Retest in Chrome on the web app by default. Run desktop UI tests only when the change touches desktop-only APIs or the desktop shell.
+10. Add a short retest-results comment to each Azure work item. Update each draft PR description with the rebase and testing results.
+11. Amend each draft's focused commit, then push with `--force-with-lease`. Do not skip repository hooks.
+12. Update every `meta/tmp/<ticket>/README.md` after its draft finishes.
+13. Report merged branches removed, every draft PR state, manual checks, verification, and remaining uncommitted or unpushed work.
+
+## Trigger shorthand
+
+`post-merge` means: use `az` to inspect all completed and active personal PRs, clean every safe merged local branch, rebase all active personal draft PRs, retest every draft ticket, and update all Azure records. Independent drafts run in parallel through separate worktrees.
+
+An explicit PR pair still limits the run to that draft:
+
+`post-merge 53060 -> 53094`
