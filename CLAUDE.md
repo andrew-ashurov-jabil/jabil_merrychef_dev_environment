@@ -115,6 +115,14 @@ Global "Code changes" rules apply (small reviewable diff, reuse first, one modul
   container. Use host commands only to inspect or control the container.
 - Dev servers from the workspace root: `pnpm --dir menu-manager --filter @menu-connect/web dev` (port 5173); `pnpm --dir menu-manager --filter @menu-connect/web preview --port 4173 --strictPort` (port 4173).
 
+### Browser manual QA
+
+- Prefer the shared browser page and Playwright for web UI QA. Do not use Computer Use for a web page when browser automation can reach it.
+- For file-import flows, stub `window.showOpenFilePicker` with a synthetic `File` in the browser. Keep real-file and native-picker checks as separate manual evidence.
+- VS Code Simple Browser's native picker is not reliable QA evidence: file dialogs can miss or interrupt automated selection. Do not treat that as an application import failure.
+- Start stateful import scenarios from a fresh browser context or clear the `menu-connect` IndexedDB database. Verify persistence only after reload.
+- Stop any dev server started for the task before reporting done.
+
 ## Rules
 - steam-progress stack differs (MUI, React Router, TanStack Query, NestJS, Prisma). Copy patterns, not libraries. New dependency in menu-manager needs lead OK or an ADR.
 - Run `pnpm verify` in `menu-manager/` before calling work done. Add `pnpm smoke:desktop` when `apps/desktop` changed.

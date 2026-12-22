@@ -20,6 +20,10 @@ Use for `post-merge` requests, with an optional merged PR and current draft PR:
 7. Rebase each draft branch onto updated `master`. If it had an intermediate target, retarget the PR to `master` after that target merges.
 8. Resolve overlaps by preserving both branches' intended behavior. Run `pnpm verify` in the menu-manager container.
 9. Read each draft ticket's existing manual QA steps. Retest in Chrome on the web app by default. Run desktop UI tests only when the change touches desktop-only APIs or the desktop shell.
+   - Start the web app before browser QA and record its exact URL and process owner.
+   - Verify the exact URL with `curl` from the browser host, not only from inside the container. Do not open the browser until the host check returns a page.
+   - A container binding to `0.0.0.0` does not publish a host port. If host `curl` fails, set up and verify port forwarding or a host-side proxy before continuing.
+   - Stop the web server and any forwarding process after QA, then verify the listener is gone.
 10. Update an Azure work item's existing QA steps only when retest reveals a necessary test change. Never add a standalone post-rebase retest comment or heading. Update each draft PR description with the rebase and testing results.
 11. Amend each draft's focused commit, then push with `--force-with-lease`. Do not skip repository hooks.
 12. Update every `meta/tmp/<ticket>/README.md` after its draft finishes.
@@ -28,7 +32,7 @@ Use for `post-merge` requests, with an optional merged PR and current draft PR:
 
 ## Trigger shorthand
 
-`post-merge` means: use `az` to inspect all completed and active personal PRs, clean every safe merged local branch, rebase all active personal draft PRs, retest every draft ticket, and update the PR records. Update ticket QA steps only when necessary. Independent drafts run in parallel through separate worktrees.
+`post-merge` means: use `az` to inspect all completed and active personal PRs, clean every safe merged local branch, rebase all active personal draft PRs, retest every draft ticket, and update the PR records. Update ticket QA steps only when necessary. Independent drafts run in parallel through separate worktrees. Browser QA is complete only after the exact URL passes a browser-host readiness check.
 
 An explicit PR pair still limits the run to that draft:
 
