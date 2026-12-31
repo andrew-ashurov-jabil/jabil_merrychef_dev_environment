@@ -24,7 +24,10 @@ Use for `post-merge` requests, with an optional merged PR and current draft PR:
    - Verify the exact URL with `curl` from the browser host, not only from inside the container. Do not open the browser until the host check returns a page.
    - A container binding to `0.0.0.0` does not publish a host port. If host `curl` fails, set up and verify port forwarding or a host-side proxy before continuing.
    - Stop the web server and any forwarding process after QA, then verify the listener is gone.
-10. Update an Azure work item's existing QA steps only when retest reveals a necessary test change. Never add a standalone post-rebase retest comment or heading. Update each draft PR description with the rebase and testing results.
+10. Update an Azure work item's existing QA steps only when retest reveals a necessary test change. Never add a standalone post-rebase retest comment or heading. Update each draft PR description with reviewer-facing changes and testing results only.
+    - Never include rebase history, commit ancestry or hashes, branch/worktree details, conflict resolution, local URLs or ports, process IDs or owners, container details, AI-chat requests, or other local task-process information.
+    - Put operational details in the matching `meta/tmp/<ticket>/README.md` and the final chat report, not in the PR.
+    - Keep the PR summary/changelog and testing evidence needed for review, plus known scope gaps.
 11. Amend each draft's focused commit, then push with `--force-with-lease`. Do not skip repository hooks.
 12. Update every `meta/tmp/<ticket>/README.md` after its draft finishes.
 13. For each completed PR whose work item is assigned to the user and all work is done, with no remaining local work on this PC, set the work item to `Resolved` and assign it to QA `Anna Zagornaya <Anna_Zagornaya@Jabil.com>`.
@@ -32,7 +35,7 @@ Use for `post-merge` requests, with an optional merged PR and current draft PR:
 
 ## Trigger shorthand
 
-`post-merge` means: use `az` to inspect all completed and active personal PRs, clean every safe merged local branch, rebase all active personal draft PRs, retest every draft ticket, and update the PR records. Update ticket QA steps only when necessary. Independent drafts run in parallel through separate worktrees. Browser QA is complete only after the exact URL passes a browser-host readiness check.
+`post-merge` means: use `az` to inspect all completed and active personal PRs, clean every safe merged local branch, rebase all active personal draft PRs, retest every draft ticket, and update the PR records. Update ticket QA steps only when necessary. Independent drafts run in parallel through separate worktrees. Browser QA is complete only after the exact URL passes a browser-host readiness check. PR updates contain only reviewer-facing changes, testing evidence and scope gaps.
 
 An explicit PR pair still limits the run to that draft:
 

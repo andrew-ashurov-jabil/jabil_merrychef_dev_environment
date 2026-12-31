@@ -105,3 +105,12 @@ Sections above describe an earlier draft. Merged code (e50cb44) differs:
 - `readMccbPackage(file: File | Blob)` is async and returns `{ json: Record<path, unknown>, otherPaths: string[] }`. No schema, no types per file.
 - `zip-reader.ts` reads the central directory and inflates only `.json` entries. Asset bytes are never read.
 - Schemas, mapping to domain and validation: next step, see `../141328-mccb-to-domain/`.
+
+## QA sample catalog
+
+### `package-fixed.mccb`
+
+- Format/model: conneX V5 package; manifest compatibility omits a model name.
+- Content: 69 recipes, 8 menus/categories, 71 image files, English (`en_GB`).
+- Validation/import: 8 tolerated conneX specification deviations; reads successfully.
+- QA use: [142969](https://dev.azure.com/WelBilt/Merrychef%20eikon/_workitems/edit/142969) window drop and normal import summary.
