@@ -75,7 +75,7 @@ Last updated: 2026-11-20
 | Document | Purpose |
 |----------|---------|
 | [lead-answers.md](lead-answers.md) | Lead's answers on repo setup, branches, layout |
-| [steam-progress-patterns.md](steam-progress-patterns.md) | Coding conventions from similar project (reference if menu-manager hasn't decided) |
+| [steam-progress-patterns.md](steam-progress-patterns.md) | Legacy patterns; last resort after menu-manager code/docs and lead answers |
 | [proposals.md](proposals.md) | Changes proposed to raise with lead or as PRs |
 | [pull-requests.md](pull-requests.md) | PR process and message format, with examples |
 
@@ -256,7 +256,7 @@ This workspace shares working notes between sessions. Help the next dev:
 
 - **menu-manager/** — Main app repo (React + Electron, TypeScript, pnpm)
   - See `menu-manager/CLAUDE.md` and `menu-manager/docs/` for code rules
-- **meta/steam-progress/** — Reference implementation (read-only; patterns only)
+- **meta/steam-progress/** — Legacy reference implementation (read-only; inspect only as a last resort)
 - **Azure tickets** — Single source of truth for scope (read-only via CLI)
 
 ---
